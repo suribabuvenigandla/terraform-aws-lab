@@ -2,6 +2,4 @@
 .terraform.lock.hcl
 *.tfstate
 *.tfstate.*
-*.tfvars
-!terraform.tfvars.example
 .DS_Store

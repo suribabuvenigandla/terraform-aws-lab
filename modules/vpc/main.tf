@@ -4,8 +4,8 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
 
   tags = {
-    Name        = "terraform-lab-vpc"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-lab-vpc"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
@@ -16,8 +16,8 @@ resource "aws_subnet" "public_1" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name        = "terraform-public-subnet-1"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-public-subnet-1"
+    Environment = var.environment
   }
 }
 resource "aws_subnet" "public_2" {
@@ -27,8 +27,8 @@ resource "aws_subnet" "public_2" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name        = "terraform-public-subnet-2"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-public-subnet-2"
+    Environment = var.environment
   }
 }
 resource "aws_subnet" "private_1" {
@@ -38,8 +38,8 @@ resource "aws_subnet" "private_1" {
   map_public_ip_on_launch = false
 
   tags = {
-    Name        = "terraform-private-subnet-1"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-private-subnet-1"
+    Environment = var.environment
   }
 }
 resource "aws_subnet" "private_2" {
@@ -49,16 +49,16 @@ resource "aws_subnet" "private_2" {
   map_public_ip_on_launch = false
 
   tags = {
-    Name        = "terraform-private-subnet-2"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-private-subnet-2"
+    Environment = var.environment
   }
 }
 resource "aws_internet_gateway" "main" {
   vpc_id = aws_vpc.main.id
 
   tags = {
-    Name        = "terraform-lab-igw"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-lab-igw"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
@@ -71,8 +71,8 @@ resource "aws_route_table" "public" {
   }
 
   tags = {
-    Name        = "terraform-public-rt"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-public-rt"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
@@ -88,8 +88,8 @@ resource "aws_eip" "nat" {
   domain = "vpc"
 
   tags = {
-    Name        = "terraform-nat-eip"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-nat-eip"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
@@ -100,8 +100,8 @@ resource "aws_nat_gateway" "main" {
   depends_on = [aws_internet_gateway.main]
 
   tags = {
-    Name        = "terraform-lab-nat"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-lab-nat"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
@@ -114,8 +114,8 @@ resource "aws_route_table" "private" {
   }
 
   tags = {
-    Name        = "terraform-private-rt"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-private-rt"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }

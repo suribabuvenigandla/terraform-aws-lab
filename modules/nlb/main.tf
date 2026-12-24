@@ -1,19 +1,19 @@
 resource "aws_lb" "nlb" {
   count              = var.enable_nlb ? 1 : 0
-  name               = "terraform-lab-nlb"
+  name               = "terraform-${var.environment}-lab-nlb"
   internal           = false
   load_balancer_type = "network"
   subnets            = var.public_subnet_ids
 
   tags = {
-    Name        = "terraform-lab-nlb"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-lab-nlb"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
 
 resource "aws_lb_target_group" "app" {
-  name        = "terraform-lab-tg"
+  name        = "terraform-${var.environment}-lab-tg"
   port        = var.app_port
   protocol    = "TCP"
   vpc_id      = var.vpc_id
@@ -29,8 +29,8 @@ resource "aws_lb_target_group" "app" {
   }
 
   tags = {
-    Name        = "terraform-lab-tg"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-lab-tg"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }

@@ -26,8 +26,8 @@ resource "aws_instance" "app" {
               EOF
 
   tags = {
-    Name        = "terraform-demo-server"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-demo-server"
+    Environment = var.environment
     ManagedBy   = "Terraform"
     owner       = var.owner
   }

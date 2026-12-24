@@ -24,3 +24,9 @@ variable "app_port" {
   type        = number
   default     = 80
 }
+
+variable "environment" {
+  description = "Deployment environment (e.g., dev, prod)"
+  type        = string
+  default     = "dev"
+}
