@@ -1,11 +1,11 @@
 resource "aws_security_group" "app" {
-  name        = "terraform-app-sg"
+  name        = "terraform-${var.environment}-app-sg"
   description = "Security group for application EC2 instances"
   vpc_id      = var.vpc_id
 
   tags = {
-    Name        = "terraform-app-sg"
-    Environment = "dev"
+    Name        = "terraform-${var.environment}-app-sg"
+    Environment = var.environment
     ManagedBy   = "Terraform"
   }
 }
